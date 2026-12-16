@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>노부스코퍼레이션 | 종합 물류 · 운송주선 · 사업 컨설팅</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f2544;
+      --navy-mid: #1a3a66;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 37, 68, 0.07);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1320;
+        --surface: #131e31;
+        --surface-alt: #1b2942;
+        --navy: #162a4a;
+        --navy-mid: #203b66;
+        --accent: #38bdf8;
+        --accent-dark: #0ea5e9;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #24344d;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      header {
+        background: rgba(19, 30, 49, 0.94);
+      }
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .header-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Corporate Banner */
+    .corp-banner {
+      background: linear-gradient(140deg, #09172c 0%, #14325c 60%, #0d4568 100%);
+      color: #ffffff;
+      padding: 36px 0 46px;
+    }
+
+    .corp-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .corp-banner h1 {
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .corp-banner p {
+      font-size: clamp(0.92rem, 2vw, 1.04rem);
+      color: #cbd5e1;
+      max-width: 720px;
+      word-break: keep-all;
+    }
+
+    /* 3-Category Tab Bar */
+    .tabs-outer {
+      margin-top: -22px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 8px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      gap: 2px;
+    }
+
+    .tab-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      opacity: 0.75;
+    }
+
+    .tab-label {
+      font-size: clamp(0.8rem, 2.2vw, 0.96rem);
+      font-weight: 800;
+      word-break: keep-all;
+      line-height: 1.25;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.25);
+    }
+
+    .tab-btn.active .tab-num {
+      color: #7dd3fc;
+      opacity: 1;
+    }
+
+    /* Category Panels */
+    .cat-panel {
+      display: none;
+      padding-top: 28px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .cat-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 820px) {
+      .cat-hero-card {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .cat-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    @media (min-width: 820px) {
+      .cat-photo {
+        aspect-ratio: auto;
+        min-height: 310px;
+      }
+    }
+
+    .cat-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-intro {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cat-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cat-intro h2 {
+      font-size: clamp(1.32rem, 3vw, 1.72rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .cat-intro p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      word-break: keep-all;
+    }
+
+    /* Info / Guide Cards */
+    .info-section {
+      margin-top: 24px;
+    }
+
+    .info-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-heading::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 37, 68, 0.04);
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* Partner Network Stats */
+    .network-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #0f2544 0%, #163764 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: 0 8px 24px rgba(15, 37, 68, 0.12);
+    }
+
+    .network-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .network-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .network-head span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .network-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .network-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 14px;
+      text-align: center;
+    }
+
+    .network-item .co-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .network-item .co-count {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .network-item .co-unit {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    /* Guide / Process Strip */
+    .guide-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .guide-steps {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .guide-step {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .guide-step .step-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .guide-step h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .guide-step p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* Application CTA inside each category */
+    .cat-cta-wrap {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cat-cta-wrap.two-col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .cat-cta-wrap.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #0f2544 0%, #1a3d70 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-card.alt {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--navy);
+    }
+
+    .cta-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .cta-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      word-break: keep-all;
+    }
+
+    .cta-card.alt p {
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: #0ea5e9;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: fit-content;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: fit-content;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 52px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-company {
+      font-weight: 700;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="novus-logo.png" alt="NOVUS CORPORATION 로고">
+        <span>NOVUS CORPORATION</span>
+      </a>
+      <span class="header-tag">종합 물류 · 운송주선 · 사업 컨설팅</span>
+    </div>
+  </header>
+
+  <section class="corp-banner">
+    <div class="container">
+      <div class="corp-badge">주식회사 노부스코퍼레이션</div>
+      <h1>풍부한 현장 경험과 실무 능력을 갖춘<br>전문 물류 기업, 노부스코퍼레이션</h1>
+      <p>
+        노부스코퍼레이션은 검증된 실무 역량을 보유한 물류 전문가들이 모여 <strong>① 택배 대리점 직영 운영</strong>, <strong>② 화물자동차 운송주선</strong>, <strong>③ 물류·택배 사업 컨설팅</strong>을 수행하는 종합 물류 기업입니다.
+        아래 사업부별 탭을 선택하시면 각 분야의 소개와 안내 자료, 전용 신청서를 확인하실 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <div class="container tabs-outer">
+    <div class="tabs-bar" role="tablist" aria-label="사업부별 안내">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="agency">
+        <span class="tab-num">DIVISION 01</span>
+        <span class="tab-label">택배사업 운영부</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="freight">
+        <span class="tab-num">DIVISION 02</span>
+        <span class="tab-label">화물운송 주선관리부</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="consulting">
+        <span class="tab-num">DIVISION 03</span>
+        <span class="tab-label">물류컨설팅 사업부</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- CATEGORY 1: 택배 대리점 운영 -->
+    <section id="panel-agency" class="cat-panel active" role="tabpanel">
+      <div class="cat-hero-card">
+        <div class="cat-photo">
+          <img src="logistics-hero.png" alt="노부스코퍼레이션 직영 택배 대리점 물류 현장">
+        </div>
+        <div class="cat-intro">
+          <span class="cat-kicker">DIVISION 01 · 택배사업 운영부</span>
+          <h2>노부스코퍼레이션 물류 기업<br>전담 집하팀 운영 · 기업 맞춤 서비스</h2>
+          <p>
+            노부스코퍼레이션은 산하 롯데택배 직영 대리점과 <strong>물류 기업 전담 집하팀</strong>을 직접 운영하며,
+            기업·쇼핑몰 고객사가 원하시는 <strong>집하 시간대와 출고 마감 일정 등 현장 편의를 최우선으로 맞추어</strong> 안정적인 집하·배송을 제공합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3 class="info-heading">직영 대리점만의 차별성 · 안내</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>실시간 집하·미배송 모니터링</h4>
+            <p>마감 전 실시간 전산 체크를 통해 미집하·지연 건을 사전에 잡아내어 고객사 출고 누락을 방지합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>취급 품목·물량별 맞춤 운임 &amp; ALPS 전산</h4>
+            <p>극소형·일반·기업 물량 등 특성에 맞춘 합리적인 운임 협의와 ALPS 송장·반품 회수 전산을 지원합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>롯데택배 전국 물류 인프라 연계</h4>
+            <p>전국 허브 터미널과 배송망을 기반으로 익일 배송, 편의점·방문 회수 등 안정적인 배송 품질을 제공합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>물류 기업 전담 집하팀 &amp; 희망 집하 시간 맞춤</h4>
+            <p>기업 고객사의 출고 마감·포장 일정에 맞춰 원하시는 집하 시간대와 방문 횟수를 최대한 유연하게 조율해 드립니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-box">
+        <h3 class="info-heading" style="margin-bottom: 0;">기업 고객사 거래 개시 절차</h3>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="step-tag">STEP 01</div>
+            <h5>거래 상담 신청</h5>
+            <p>출고지·취급 품목·평균 물량을 아래 신청서에 남겨 주세요.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 02</div>
+            <h5>현장 확인 및 견적</h5>
+            <p>담당자가 물량과 규격을 확인한 뒤 맞춤 단가를 안내합니다.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 03</div>
+            <h5>전산(ALPS) 세팅</h5>
+            <p>신규 거래처 등록과 송장 출력 프로그램 연동을 도와드립니다.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 04</div>
+            <h5>전담 집하 개시</h5>
+            <p>희망 시간대에 맞춰 전담 기사가 방문 집하를 시작합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-cta-wrap">
+        <div class="cta-card">
+          <div>
+            <h3>기업·쇼핑몰 택배 집하 거래 신청서</h3>
+            <p>산하 직영 대리점과의 안정적인 택배 집하 계약을 원하시는 고객사는 신청서를 작성해 주세요. 담당자가 확인 후 신속히 연락드립니다.</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbirS_MJl4oGS-uy0Fu1DauxlUslsb6ZD9i88EtUnOstp-jQ/viewform" target="_blank" rel="noopener" class="btn-primary">
+            택배 집하 거래 신청하기 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY 2: 화물 운송주선 -->
+    <section id="panel-freight" class="cat-panel" role="tabpanel">
+      <div class="cat-hero-card">
+        <div class="cat-photo">
+          <img src="freight-brokerage.png" alt="노부스코퍼레이션 화물자동차 운송주선 차량">
+        </div>
+        <div class="cat-intro">
+          <span class="cat-kicker">DIVISION 02 · 화물운송 주선관리부</span>
+          <h2>화물자동차 운송주선 면허 기반<br>화주 · 차주 신뢰 배차 시스템</h2>
+          <p>
+            정식 화물자동차 운송주선업 면허를 보유한 노부스코퍼레이션은 물량 운송이 필요한 화주와
+            안정적인 운행 일감을 찾는 차주를 투명하고 신속하게 연결합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3 class="info-heading">운송주선 사업 안내</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>정식 주선 면허 기반의 투명한 거래</h4>
+            <p>합법적인 운송주선업 면허를 바탕으로 세금계산서 발행과 명확한 정산 기준을 준수합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>화주 맞춤 차량 수배 (1톤 ~ 대형)</h4>
+            <p>긴급 단기 배차부터 정기 간선·지선 노선까지 화물 규격과 일정에 맞는 차량을 신속히 배차합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>차주 안정 물량 · 고정 노선 연결</h4>
+            <p>공차 손실을 줄이고 안정적인 월 운송 매출을 유지할 수 있도록 검증된 고정·단기 물량을 주선합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>신속한 배차 대응 및 사후 관리</h4>
+            <p>상차부터 하차 완료까지 운송 진행 상황을 확인하며 돌발 변수에도 빠르게 대응합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-cta-wrap">
+        <div class="cta-card">
+          <div>
+            <h3>화물 운송주선 (화주 · 차주) 상담 신청서</h3>
+            <p>운송 위탁이 필요한 화주사 또는 고정·단기 물량 운행을 희망하는 차주님께서는 구분을 선택해 신청서를 남겨 주세요.</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdi96lQPHz-jReDI4BKU3fDBjoYkMNm3yWtQYdln7XoDV_43w/viewform" target="_blank" rel="noopener" class="btn-primary">
+            운송주선 상담 신청하기 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY 3: 물류 사업 컨설팅 -->
+    <section id="panel-consulting" class="cat-panel" role="tabpanel">
+      <div class="cat-hero-card">
+        <div class="cat-photo">
+          <img src="consulting-meeting.png" alt="노부스코퍼레이션 물류 사업 컨설팅 미팅">
+        </div>
+        <div class="cat-intro">
+          <span class="cat-kicker">DIVISION 03 · 물류컨설팅 사업부</span>
+          <h2>안정적 수입 설계를 위한 물류 컨설팅 및<br>협력 대리점 면접 기회 제공</h2>
+          <p>
+            택배 사업을 시작하려는 예비·경력 사업자에게 물류 컨설팅과 체계적인 실무 교육을 제공하여
+            안정적인 수입과 지속 가능한 사업 기반을 만들어 드립니다. 수료 후에는 협력 대리점과의 면접 기회를 제공하며,
+            최종 계약은 대리점 소장님과 기사님이 자율적으로 결정합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="network-box">
+        <div class="network-head">
+          <h3>전국 주요 택배사 협약 네트워크</h3>
+          <span>전국 220여 개 협약 대리점 · 벤더사 면접 연계</span>
+        </div>
+        <div class="network-grid">
+          <div class="network-item">
+            <div class="co-name">C사</div>
+            <div class="co-count">80여 개</div>
+            <div class="co-unit">전국 협약 대리점</div>
+          </div>
+          <div class="network-item">
+            <div class="co-name">L사</div>
+            <div class="co-count">50여 개</div>
+            <div class="co-unit">전국 협약 대리점</div>
+          </div>
+          <div class="network-item">
+            <div class="co-name">H사</div>
+            <div class="co-count">60여 개</div>
+            <div class="co-unit">전국 협약 대리점</div>
+          </div>
+          <div class="network-item">
+            <div class="co-name">쿠팡</div>
+            <div class="co-count">30여 개</div>
+            <div class="co-unit">전국 협약 벤더사</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3 class="info-heading">컨설팅 및 육성 핵심 안내</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>물류 컨설팅을 통한 안정적 수입 설계</h4>
+            <p>개인의 거주지, 차량 조건, 목표 수익을 분석해 장기적으로 꾸준히 일할 수 있는 사업 방향을 설계합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>자격 취득부터 실무 적응까지 전 과정 육성</h4>
+            <p>화물운송종사자 자격증(적성·필기) 준비부터 현장 실무 적응 훈련까지 초보자도 따라올 수 있도록 교육합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>협력 대리점과의 직접 면접 기회 제공</h4>
+            <p>특정 대리점을 강제하지 않고, 실무 역량을 갖춘 준비된 사업가와 협력 의지가 있는 대리점 간 면접의 장을 엽니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>사업 개시 후 세무·행정 지원 및 지속 관리</h4>
+            <p>개인사업자 등록부터 부가세·종합소득세 등 세무·행정 절차 안내까지, 현장에 투입된 뒤에도 본업에만 집중하실 수 있도록 지속적으로 지원합니다.</p>
+          </div>
+          <div class="info-card">
+            <h4>대리점 소장님을 위한 지속 파트너십</h4>
+            <p>우수한 품질의 준비된 기사 면접을 원하시는 대리점 소장님과 상생 협력 협약을 맺고 꾸준히 소통합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-box">
+        <h3 class="info-heading" style="margin-bottom: 0;">4단계 컨설팅 · 육성 프로세스</h3>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="step-tag">STEP 01</div>
+            <h5>심층 물류 컨설팅</h5>
+            <p>예비 사업자의 조건과 목표 수익을 진단합니다.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 02</div>
+            <h5>자격 · 실무 교육</h5>
+            <p>화물운송종사자 시험 및 현장 실무 교육을 진행합니다.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 03</div>
+            <h5>대리점 면접 기회</h5>
+            <p>협력 대리점과 직접 면접 및 사업 조건을 협의합니다.</p>
+          </div>
+          <div class="guide-step">
+            <div class="step-tag">STEP 04</div>
+            <h5>세무·행정 &amp; 지속 관리</h5>
+            <p>계약 후에도 세무·행정 지원과 안정적인 운영 관리를 이어갑니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-cta-wrap two-col">
+        <div class="cta-card">
+          <div>
+            <h3>택배 창업 컨설팅 신청서</h3>
+            <p>물류 컨설팅과 실무 교육을 통해 안정적인 수입의 택배 사업을 시작하고 싶으신 예비·경력 기사님용 신청서입니다.</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf0eoFZX8VNkJEw0HKh1gsm1gsznpC9N8tvzbugM88t6ZYuw/viewform" target="_blank" rel="noopener" class="btn-primary">
+            창업 컨설팅 신청하기 →
+          </a>
+        </div>
+
+        <div class="cta-card alt">
+          <div>
+            <h3>협력 대리점 협약 신청서</h3>
+            <p>노부스코퍼레이션과 신뢰를 바탕으로 지속적인 협력 대리점 계약을 희망하시는 소장님 전용 신청서입니다.</p>
+          </div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScNnm2iU-ULc6ZOBCf22D2SkDeUYnf5aJFGPM20LnEbtR-SGw/viewform" target="_blank" rel="noopener" class="btn-navy">
+            협력 대리점 협약 신청 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-company">주식회사 노부스코퍼레이션 (NOVUS CORPORATION)</span>
+        <span style="margin-left: 8px;">서울특별시 송파구 위례서로 252</span>
+        <span style="margin-left: 8px;">대표전화 <a href="tel:0262902772" style="color: inherit; text-decoration: none;">02-6290-2772</a></span>
+      </div>
+      <div>© 2026 NOVUS CORPORATION. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.tab-btn');
+      var panels = {
+        agency: document.getElementById('panel-agency'),
+        freight: document.getElementById('panel-freight'),
+        consulting: document.getElementById('panel-consulting')
+      };
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          btns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          Object.keys(panels).forEach(function (key) {
+            if (key === target) {
+              panels[key].classList.add('active');
+            } else {
+              panels[key].classList.remove('active');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
