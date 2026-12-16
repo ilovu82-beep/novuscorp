@@ -572,11 +572,37 @@
       gap: 6px;
     }
 
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 8px;
+      row-gap: 2px;
+    }
+
+    .footer-info > span {
+      white-space: nowrap;
+    }
+
+    .footer-info a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-info a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      white-space: nowrap;
+    }
+
     @media (min-width: 768px) {
       .footer-inner {
         flex-direction: row;
         justify-content: space-between;
-        align-items: center;
+        align-items: baseline;
+        column-gap: 16px;
       }
     }
 
@@ -881,13 +907,13 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
+      <div class="footer-info">
         <span class="footer-company">주식회사 노부스코퍼레이션 (NOVUS CORPORATION)</span>
-        <span style="margin-left: 8px;">서울특별시 송파구 위례서로 252</span>
-        <span style="margin-left: 8px;">대표전화 <a href="tel:0262902772" style="color: inherit; text-decoration: none;">02-6290-2772</a></span>
-        <span style="margin-left: 8px;">이메일 <a href="mailto:info@novuscorp.co.kr" style="color: inherit; text-decoration: none;">info@novuscorp.co.kr</a></span>
+        <span>서울특별시 송파구 위례서로 252</span>
+        <span>대표전화 <a href="tel:0262902772">02-6290-2772</a></span>
+        <span>이메일 <a href="mailto:info@novuscorp.co.kr">info@novuscorp.co.kr</a></span>
       </div>
-      <div>© 2026 NOVUS CORPORATION. All rights reserved.</div>
+      <div class="footer-copy">© 2026 NOVUS CORPORATION. All rights reserved.</div>
     </div>
   </footer>
 
